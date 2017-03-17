@@ -1,5 +1,3 @@
-# Setting up the Raspberry Pis
-
 Setting up the Raspberry Pi nodes is pretty straightforward. Follow the instructions on [Raspberry Pi's Website](https://www.raspberrypi.org/documentation/) to download and install the latest version of Raspbian Jessie Lite.
 
 After you flash the SD card, you will need to perform three steps to get the Raspberry Pi ready for use.
@@ -49,7 +47,7 @@ To give your device a static IP, edit `/etc/dhcpcd.conf` to include the followin
 
 ```
 interface eth0
-static ip_address=192.168.0.10/24
+static ip_address=192.168.0.100/24
 static routers=192.168.0.1
 static domain_name_servers=192.168.0.1 8.8.8.8
 ```
@@ -58,7 +56,7 @@ Be sure to change the interface if you are using WiFi. In most cases, the WiFi i
 
 ## 3. Change the Hostname
 
-Lastly, we need to change the host name of the device. Insert the SD Card into the Raspberry Pi and boot it up. This can take up to 90 seconds. Once you have done so, SSH into the node using the hostname of the Raspberry Pi. Usually, this is going to be `raspberrypi`. If you have multiple Raspberry Pis connected to your network at the same time, you may have to connect to them using their IP address.
+Lastly, we need to change the host name of the device. Insert the SD Card into the Raspberry Pi and boot it up. This can take up to 90 seconds. Once you have done so, SSH into the node using the hostname of the Raspberry Pi. Usually, this is going to be `raspberrypi`. If you have multiple Raspberry Pis connected to your network at the same time, you may have to connect to them using their IP addresses.
 
 ```
 $ ssh pi@raspberrypi.local
@@ -66,12 +64,12 @@ $ ssh pi@raspberrypi.local
 
 The default password is `raspberry`.
 
-Now, we need to change the hostname of the Pi. The easiest way to achieve this is using raspi-config and following the on-screen instructions to change it.
+Now, we need to change the hostname of the Pi. The easiest way to do this is using raspi-config and following the on-screen instructions to change it.
 
 ```
 $ sudo raspi-config
 ```
 
-For the 'master', use `raspiomega-master`, and for each 'node', use `raspiomega-node-<#>`, where the '<#>' is replaced by a unique number for each node.
+For the 'master', use the hostname `raspiomega-master`, and for each 'node', use `raspiomega-node-<#>`, where the '<#>' is replaced by a unique number for each node.
 
 From this point on, each subsequent node can be set up entirely using Salt. However, you will need to manually set up the Master using the instructions below.

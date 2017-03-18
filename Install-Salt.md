@@ -5,10 +5,12 @@ It is always possible to configure each node in the cluster manually, but as you
 Configuration automation and orchestration applications allow us to manage installed packages and configuration settings across the entire cluster, making sure that all nodes have the same packages, package versions, and configuration files. Think of it like copy/paste for an entire device's 'state'.
 
 There are several available packages which are used for managing and provisioning computers on a network, such as:
+
 - [Chef](https://www.chef.io)
 - [Puppet](https://puppet.com)
 - [SaltStack](https://saltstack.com)
 - [Ansible](https://www.ansible.com)
+
 However, not all of them actively support Raspbian and ARM architecture, and to use them on Raspberry Pi, they require you to build from source to install them, and have little to no support for Raspberry Pi.
 
 This project uses SaltStack (Salt), which has great support for Raspbian, and the developers at SaltStack release regular builds with a super [easy installation](https://repo.saltstack.com/#raspbian).

@@ -49,4 +49,4 @@ $ sudo salt '*' state.apply
 
 ## Next Steps
 
-Congratulations! You have now successfully installed Salt and Docker, and configured the nodes properly for the swarm. Take a look at the next step to [start Docker Swarm](https://github.com/ajthor/rpi-cluster/wiki/Configure-the-Master-Node) on your cluster.
+Congratulations! You have now successfully installed Salt and Docker, and configured the nodes properly for the swarm. Take a look at the next step to [start Docker Swarm](https://github.com/ajthor/rpi-cluster/wiki/Start-Docker-Swarm) on your cluster.

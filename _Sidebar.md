@@ -1,0 +1,8 @@
+- [[Home]]
+- [[Getting Started]]
+  1. [[Set up the Raspberry Pi]]
+  2. [[Install Salt]]
+  3. [[Configure the Master Node]]
+  4. [[Add Nodes]]
+  5. [[Provision the Nodes]]
+  6. [[Start Docker Swarm]]

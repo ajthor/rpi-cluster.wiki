@@ -15,20 +15,20 @@ This project uses SaltStack (Salt), which has great support for Raspbian, and th
 
 1. To install the latest version of Salt, we can take advantage of the [Salt Bootstrap Script](https://docs.saltstack.com/en/latest/topics/tutorials/salt_bootstrap.html#debian-and-derivatives), available to us from the wonderful developers at SaltStack.
 
-  The process is pretty straightforward, and requires only two commands. SSH into the Master, run the commands below to download the install script into the `tmp` directory and install the latest version of salt-minion and salt-master for Raspbian.
+    The process is pretty straightforward, and requires only two commands. SSH into the Master, run the commands below to download the install script into the `tmp` directory and install the latest version of salt-minion and salt-master for Raspbian.
 
-  ```Shell
-  $ curl -o /tmp/bootstrap-salt.sh -L https://bootstrap.saltstack.com
-  $ sudo sh /tmp/bootstrap-salt.sh -M
-  ```
+    ```Shell
+    $ curl -o /tmp/bootstrap-salt.sh -L https://bootstrap.saltstack.com
+    $ sudo sh /tmp/bootstrap-salt.sh -M
+    ```
 
-  The bootstrap script will install salt-minion automatically, and by adding the `-M` tag, we elect to install salt-master as well.
+    The bootstrap script will install salt-minion automatically, and by adding the `-M` tag, we elect to install salt-master as well.
 
 2. You will also want to install salt-ssh after completing this step so that we can use it in later steps. Use the following command to install it.
 
-  ```Shell
-  $ sudo apt-get install salt-ssh
-  ```
+    ```Shell
+    $ sudo apt-get install salt-ssh
+    ```
 
 __NOTE:__ If you are using this method to install Salt on a node that is not the Master, don't add the '-M' flag when running the bootstrap script, and don't install salt-ssh.
 

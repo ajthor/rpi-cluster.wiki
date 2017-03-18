@@ -9,25 +9,25 @@ If you choose to install salt-minion using salt-ssh, you can install salt-minion
 
 1. Edit the roster file on `rpi-master`, located at `/etc/salt/roster`.
 
-  ```Shell
-  $ sudo nano /etc/salt/roster
-  ```
+    ```Shell
+    $ sudo nano /etc/salt/roster
+    ```
 
-  Edit the file to include the Raspberry Pi nodes by adding each node as shown below:
+    Edit the file to include the Raspberry Pi nodes by adding each node as shown below:
 
-  ```YAML
-  rpi-node-1:
-    host: rpi-node-<#>.local
-    user: pi
-    passwd: raspberry
-    sudo: True
-  ```
+    ```YAML
+    rpi-node-1:
+      host: rpi-node-<#>.local
+      user: pi
+      passwd: raspberry
+      sudo: True
+    ```
 
 2. Bootstrap the node and update the configuration using the command:
 
-  ```Shell
-  $ sudo salt-ssh -i 'rpi-node-<#>' state.apply bootstrap.bootstrap
-  ```
+    ```Shell
+    $ sudo salt-ssh -i 'rpi-node-<#>' state.apply bootstrap.bootstrap
+    ```
 
 __NOTE:__ Be sure to change '<#>' in the above commands to the unique number you assigned to the node earlier.
 

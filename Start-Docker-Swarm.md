@@ -8,9 +8,9 @@ For convenience, there is a script in the `rpi-cluster-salt` repo that allows yo
 
 1. Run the following command to start the swarm automatically.
 
-  ```Shell
-  $ sudo salt-run state.orchestrate swarm.up
-  ```
+    ```Shell
+    $ sudo salt-run state.orchestrate swarm.up
+    ```
 
 __NOTE:__ There is a preliminary script in the same folder, `swarm.down`, that will try to force all of the nodes in the cluster to leave the swarm in case you want to spin up a cluster for testing and then stop the swarm for whatever reason. The script isn't recommended for use, and you should use caution if you choose to run it.
 

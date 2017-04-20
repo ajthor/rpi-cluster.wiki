@@ -13,7 +13,7 @@ There are several available packages which are used for managing and provisionin
 
 However, not all of them actively support Raspbian and ARM architecture, and to use them on Raspberry Pi, they require you to build from source to install them, and have little to no support for Raspberry Pi.
 
-This project uses SaltStack (Salt), which has great support for Raspbian, and the developers at SaltStack release regular builds with a super [easy installation](https://repo.saltstack.com/#raspbian).
+This project uses SaltStack (Salt), which has great support for Raspbian, and the developers at SaltStack release regular builds with a [super easy installation](https://repo.saltstack.com/#raspbian).
 
 1. To install the latest version of Salt, we can take advantage of the [Salt Bootstrap Script](https://docs.saltstack.com/en/latest/topics/tutorials/salt_bootstrap.html#debian-and-derivatives), available to us from the wonderful developers at SaltStack.
 

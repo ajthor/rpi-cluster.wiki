@@ -27,15 +27,16 @@ Now that we have Salt installed on the Master, we need to change the Master's co
 
     gitfs_remotes:
       - https://github.com/ajthor/rpi-cluster-salt.git
+      - https://github.com/ajthor/rpi-cluster-docker.git
 
     pillar_roots:
       base:
         - /srv/pillar
     ```
 
-    __NOTE:__ This project uses scripts found in [rpi-cluster-salt](https://github.com/ajthor/rpi-cluster-salt) to help configure the cluster. If you create your own configuration for the cluster, either by forking the rpi-cluster-salt repository or by creating your own git repo to hold your cluster configuration, be sure to change the remote repo. If you only want to change a small portion of the configuration, you can add your own git repo in place of (or above) the first repo in the configuration file. Salt will pull from the list in order, so if there are two files with the same name, the file from the first item/repo in the list takes precedence.
+    __NOTE:__ This project uses scripts found in [rpi-cluster-salt](https://github.com/ajthor/rpi-cluster-salt) and [rpi-cluster-docker](https://github.com/ajthor/rpi-cluster-docker) to help configure the cluster. If you create your own configuration for the cluster, either by forking the repositories or by creating your own git repo to hold your cluster configuration, be sure to change the remote repo. If you only want to change a small portion of the configuration, you can add your own git repo in place of (or above) the repos in the configuration file. Salt will pull from the list in order, so if there are two files with the same name, the file from the first item/repo in the list takes precedence.
 
-    __NOTE:__ If you are curious or concerned about what the script is doing, check out the [rpi-cluster-salt repo](https://github.com/ajthor/rpi-cluster-salt) for more information.
+    __NOTE:__ If you are curious or concerned about what the script is doing, check out the [rpi-cluster-salt repo](https://github.com/ajthor/rpi-cluster-salt) and [rpi-cluster-docker repo](https://github.com/ajthor/rpi-cluster-docker) for more information.
 
     Take a look at [Git Fileserver Backend Walkthrough](https://docs.saltstack.com/en/latest/topics/tutorials/gitfs.html#gitfs-per-remote-config) for more information on using the GitFS backend with Salt.
 
@@ -60,7 +61,7 @@ Now that we have Salt installed on the Master, we need to change the Master's co
 There is a Salt configuration script which we will use in the next step to configure the other nodes in the cluster. It is also possible to run the script on the Master to reset the Master's configuration to the default state. If you have followed the tutorial up to this point, the Master should be in the default state. If you ever want to reset the device to this state, you can run the following command on the Master:
 
 ```Shell
-$ sudo salt-run state.apply bootstrap.bootstrap
+$ sudo salt-run state.orchestrate salt.bootstrap
 ```
 
 ## Next Steps

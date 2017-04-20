@@ -5,4 +5,6 @@
   3. [[Configure the Master Node]]
   4. [[Add Nodes]]
   5. [[Provision the Nodes]]
-  6. [[Start Docker Swarm]]
+- [[Adding Salt Formulas]]
+- [[Start Docker Swarm]]
+- [[Create a Docker Registry]]
